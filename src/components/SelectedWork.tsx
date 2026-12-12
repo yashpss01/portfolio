@@ -1,38 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import React from "react";
+import Link from "next/link";
 import { portfolioData, type ProjectItem } from "@/data/portfolio";
-import {
-  EDITORIAL_EASE,
-  HairlineRule,
-  Reveal,
-  SectionHeader,
-} from "./MotionPrimitives";
-import { TruDocVisual } from "./visuals/TruDocVisual";
-import { VerifyShieldVisual } from "./visuals/VerifyShieldVisual";
-import { AltCredVisual } from "./visuals/AltCredVisual";
-
-function renderProjectVisual(id: ProjectItem["id"]) {
-  switch (id) {
-    case "trudoc":
-      return <TruDocVisual />;
-    case "verifyshield":
-      return <VerifyShieldVisual />;
-    case "altcred":
-      return <AltCredVisual />;
-  }
-}
+import { HairlineRule, Reveal, SectionHeader } from "./MotionPrimitives";
+import { ProjectVisual } from "./visuals/ProjectVisual";
+import { ExternalLinkButton } from "./ExternalLinkButton";
 
 function ProjectSpread({ project }: { project: ProjectItem }) {
-  const [expanded, setExpanded] = useState(false);
-
   return (
     <article
       aria-labelledby={`project-title-${project.id}`}
       className="py-16 first:pt-2 md:py-24"
     >
-      {/* Top Editorial Spread Header */}
+      {/* Spread header */}
       <Reveal>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -40,13 +21,13 @@ function ProjectSpread({ project }: { project: ProjectItem }) {
               <span className="bg-ink px-2 py-0.5 text-paper">
                 PROJECT {project.number}
               </span>
-              <span className="text-olive font-medium">{project.category}</span>
+              <span className="font-medium text-olive">{project.category}</span>
             </div>
 
             <div className="mt-4 flex items-baseline gap-5">
               <span
                 aria-hidden="true"
-                className="hidden font-sans text-[clamp(3.5rem,6vw,5.5rem)] font-light leading-none tracking-[-0.05em] text-ink/18 select-none sm:inline"
+                className="hidden select-none font-sans text-[clamp(3.5rem,6vw,5.5rem)] font-light leading-none tracking-[-0.05em] text-ink/18 sm:inline"
               >
                 {project.number}
               </span>
@@ -54,7 +35,12 @@ function ProjectSpread({ project }: { project: ProjectItem }) {
                 id={`project-title-${project.id}`}
                 className="font-sans text-[clamp(2.5rem,6vw,5rem)] font-medium leading-[0.94] tracking-[-0.04em] text-ink"
               >
-                {project.title}
+                <Link
+                  href={`/work/${project.id}`}
+                  className="transition-colors hover:text-olive"
+                >
+                  {project.title}
+                </Link>
               </h3>
             </div>
           </div>
@@ -66,19 +52,23 @@ function ProjectSpread({ project }: { project: ProjectItem }) {
             <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
               ROLE · {project.role}
             </p>
+            {project.credit ? (
+              <p className="mt-1.5 inline-block border-l-2 border-olive pl-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-secondary">
+                {project.credit}
+              </p>
+            ) : null}
           </div>
         </div>
       </Reveal>
 
-      {/* Interactive Product Interface Composition */}
+      {/* Interface illustration */}
       <Reveal delay={0.1} className="mt-10 md:mt-12">
-        {renderProjectVisual(project.id)}
+        <ProjectVisual id={project.id} note={project.visualNote} />
       </Reveal>
 
-      {/* Contributions, Outcomes, and Tech Stack Grid */}
+      {/* Contributions, outcomes, stack */}
       <Reveal delay={0.14} className="mt-10 md:mt-12">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* Specific Contributions */}
           <div className="lg:col-span-7">
             <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
               KEY CONTRIBUTIONS
@@ -99,7 +89,6 @@ function ProjectSpread({ project }: { project: ProjectItem }) {
             </ul>
           </div>
 
-          {/* Outcomes + Stack + Expandable Case Study Trigger */}
           <div className="flex flex-col justify-between gap-8 border-t border-rule pt-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-9">
             <div>
               <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
@@ -132,122 +121,25 @@ function ProjectSpread({ project }: { project: ProjectItem }) {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              {project.links?.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 bg-ink px-5 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-paper transition-colors hover:bg-olive"
-                >
-                  <span>{link.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  >
-                    &#8599;
-                  </span>
-                </a>
-              ))}
-              <button
-                type="button"
-                onClick={() => setExpanded((prev) => !prev)}
-                aria-expanded={expanded}
-                aria-controls={`case-study-${project.id}`}
-                className="group inline-flex cursor-pointer items-center gap-3 border border-ink bg-transparent px-5 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink transition-colors hover:bg-ink hover:text-paper"
+              <Link
+                href={`/work/${project.id}`}
+                className="group inline-flex items-center gap-3 bg-ink px-5 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-paper transition-colors hover:bg-olive"
               >
-                <span>
-                  {expanded
-                    ? "Close architectural notes"
-                    : "Explore case study & architecture"}
-                </span>
+                <span>Read the full case study</span>
                 <span
                   aria-hidden="true"
-                  className={`inline-block transition-transform duration-300 ${
-                    expanded ? "rotate-45" : ""
-                  }`}
+                  className="inline-block transition-transform duration-300 group-hover:translate-x-1"
                 >
-                  +
+                  &rarr;
                 </span>
-              </button>
+              </Link>
+              {project.links?.map((link) => (
+                <ExternalLinkButton key={link.href} {...link} />
+              ))}
             </div>
           </div>
         </div>
       </Reveal>
-
-      {/* Expandable Architectural Case Study Panel */}
-      <AnimatePresence initial={false}>
-        {expanded ? (
-          <motion.div
-            id={`case-study-${project.id}`}
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-            className="overflow-hidden"
-          >
-            <div className="mt-10 border border-ink/20 bg-paper-elevated p-6 sm:p-8 lg:p-10">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-4 font-mono text-[11px] uppercase tracking-[0.14em]">
-                <span className="text-olive">
-                  CASE DOSSIER // {project.title}
-                </span>
-                <span className="text-ink-muted">
-                  ENGINEERING &amp; PRODUCT NOTES
-                </span>
-              </div>
-
-              <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
-                <div className="lg:col-span-4">
-                  <h5 className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-                    PROBLEM CONTEXT
-                  </h5>
-                  <p className="mt-3 text-sm leading-[1.65] text-ink-secondary">
-                    {project.caseStudy.context}
-                  </p>
-                </div>
-
-                <div className="lg:col-span-4">
-                  <h5 className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-                    SYSTEM ARCHITECTURE
-                  </h5>
-                  <ul className="mt-3 space-y-2.5 text-sm leading-[1.6] text-ink-secondary">
-                    {project.caseStudy.architecture.map((line) => (
-                      <li key={line} className="flex gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="font-mono text-xs text-olive"
-                        >
-                          &mdash;
-                        </span>
-                        <span>{line}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="lg:col-span-4">
-                  <h5 className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-                    ENGINEERING EXECUTION
-                  </h5>
-                  <ul className="mt-3 space-y-2.5 text-sm leading-[1.6] text-ink-secondary">
-                    {project.caseStudy.contributions.map((line) => (
-                      <li key={line} className="flex gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="font-mono text-xs text-olive"
-                        >
-                          &mdash;
-                        </span>
-                        <span>{line}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
     </article>
   );
 }

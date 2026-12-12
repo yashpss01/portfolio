@@ -116,7 +116,7 @@ export function TruDocVisual() {
             TRUDOC // FORENSIC WORKBENCH
           </span>
           <span className="hidden border-l border-obsidian-border pl-3 font-mono text-[10px] uppercase tracking-[0.12em] text-paper/45 sm:inline">
-            CASE TD-0418 · ILLUSTRATIVE VIEW
+            SAMPLE CASE · SYNTHETIC DATA
           </span>
         </div>
 
@@ -171,7 +171,7 @@ export function TruDocVisual() {
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-ink-muted">
-                    VERIFICATION RECORD · SPECIMEN
+                        SYNTHETIC SPECIMEN · NOT REAL DATA
                   </p>
                   <p className="mt-1 font-sans text-sm font-semibold tracking-tight text-ink">
                     Employment &amp; Compensation Statement
@@ -190,7 +190,7 @@ export function TruDocVisual() {
                   SUBJECT IDENTIFIER
                 </p>
                 <p className="mt-0.5 font-medium text-ink">
-                  Applicant Record #418
+                  Sample Applicant (synthetic)
                 </p>
               </div>
               <div>

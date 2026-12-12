@@ -1,11 +1,17 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
 import { EDITORIAL_EASE } from "./MotionPrimitives";
 
 export function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const isWorkSubpage = pathname.startsWith("/work");
+
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
@@ -41,6 +47,11 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (!isHome) {
+      setActiveSection(isWorkSubpage ? "#work" : "");
+      return;
+    }
+
     const ids = ["work", "experience", "about", "contact"];
     const elements = ids
       .map((id) => document.getElementById(id))
@@ -62,7 +73,7 @@ export function Navbar() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [isHome, isWorkSubpage]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -76,6 +87,9 @@ export function Navbar() {
     ? portfolioData.availability.activeLabel
     : portfolioData.availability.neutralLabel;
 
+  const resolveHref = (hashHref: string) =>
+    isHome ? hashHref : `/${hashHref}`;
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
@@ -87,13 +101,23 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
         {/* Left: Wordmark + Subtle Availability Indicator */}
         <div className="flex items-center gap-4 sm:gap-6">
-          <a
-            href="#top"
-            className="font-sans text-lg font-bold tracking-[-0.04em] text-ink transition-opacity hover:opacity-75"
-            aria-label="Yash Pratap Singh Solanki — Back to top"
-          >
-            {portfolioData.person.wordmark}
-          </a>
+          {isHome ? (
+            <a
+              href="#top"
+              className="font-sans text-lg font-bold tracking-[-0.04em] text-ink transition-opacity hover:opacity-75"
+              aria-label="Yash Pratap Singh Solanki — Back to top"
+            >
+              {portfolioData.person.wordmark}
+            </a>
+          ) : (
+            <Link
+              href="/"
+              className="font-sans text-lg font-bold tracking-[-0.04em] text-ink transition-opacity hover:opacity-75"
+              aria-label="Yash Pratap Singh Solanki — Home"
+            >
+              {portfolioData.person.wordmark}
+            </Link>
+          )}
 
           <div
             className="hidden items-center gap-2.5 border-l border-rule pl-4 sm:flex"
@@ -127,13 +151,14 @@ export function Navbar() {
           <ul className="flex items-center gap-8">
             {portfolioData.navigation.map((item) => {
               const isActive = activeSection === item.href;
+              const href = resolveHref(item.href);
               return (
                 <li key={item.href}>
-                  <a
-                    href={item.href}
+                  <Link
+                    href={href}
                     className={`editorial-link font-mono text-[12px] uppercase tracking-[0.12em] transition-colors ${
                       isActive
-                        ? "text-ink font-medium"
+                        ? "font-medium text-ink"
                         : "text-ink-secondary hover:text-ink"
                     }`}
                   >
@@ -144,7 +169,7 @@ export function Navbar() {
                       />
                     ) : null}
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               );
             })}
@@ -199,8 +224,8 @@ export function Navbar() {
               <ul className="flex flex-col gap-3">
                 {portfolioData.navigation.map((item, idx) => (
                   <li key={item.href}>
-                    <a
-                      href={item.href}
+                    <Link
+                      href={resolveHref(item.href)}
                       onClick={() => setMobileOpen(false)}
                       className="flex items-baseline justify-between py-2 font-sans text-2xl font-medium tracking-[-0.02em] text-ink transition-colors hover:text-olive"
                     >
@@ -208,7 +233,7 @@ export function Navbar() {
                       <span className="font-mono text-xs text-ink-muted">
                         0{idx + 1}
                       </span>
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

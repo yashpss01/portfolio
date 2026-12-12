@@ -1,6 +1,10 @@
+/* ------------------------------------------------------------------ */
+/*  Types                                                              */
+/* ------------------------------------------------------------------ */
+
 export interface AvailabilityConfig {
   /**
-   * Explicitly toggle to true only when actively seeking new full-time or internship roles.
+   * Explicitly toggle to true only when actively seeking new roles.
    * Defaults to false so the portfolio never falsely claims active job-seeking status.
    */
   activelyLooking: boolean;
@@ -9,39 +13,63 @@ export interface AvailabilityConfig {
   timezone: string;
 }
 
-export interface ProjectCaseStudy {
-  context: string;
-  architecture: string[];
-  contributions: string[];
-  outcomes: string[];
-}
-
 export interface ProjectLink {
   label: string;
   href: string;
 }
 
+export interface CaseStudy {
+  /** When the work happened. */
+  period: string;
+  /** Where / for whom it was built. */
+  context: string;
+  /** Who built it. */
+  team: string;
+  problem: string[];
+  /** Work I owned end-to-end. */
+  owned: string[];
+  /** Work I contributed to alongside others. */
+  contributed: string[];
+  architecture: { layer: string; tech: string; detail: string }[];
+  flow: { step: string; detail: string }[];
+  decisions: { title: string; detail: string }[];
+  outcomes: string[];
+  /** Optional authorship / disclosure note shown prominently. */
+  note?: string;
+}
+
 export interface ProjectItem {
   id: "trudoc" | "verifyshield" | "altcred";
-  links?: ProjectLink[];
   number: string;
   title: string;
   category: string;
   summary: string;
   role: string;
+  /** Short authorship line shown under the role (e.g. for team projects). */
+  credit?: string;
   technologies: string[];
   keyContributions: string[];
   outcomes: string[];
-  caseStudy: ProjectCaseStudy;
+  links?: ProjectLink[];
+  /** Disclosure shown on the interface illustration. */
+  visualNote: string;
+  caseStudy: CaseStudy;
+}
+
+export interface ExperienceRole {
+  title: string;
+  type: string;
+  period: string;
+  current?: boolean;
 }
 
 export interface ExperienceItem {
   id: string;
   company: string;
-  role: string;
-  period: string;
-  continuation?: string;
+  legalName: string;
   location: string;
+  period: string;
+  roles: ExperienceRole[];
   summary: string;
   highlights: string[];
   pillars: string[];
@@ -62,6 +90,458 @@ export interface ContactLink {
   copyValue?: string;
 }
 
+/* ------------------------------------------------------------------ */
+/*  Projects                                                           */
+/* ------------------------------------------------------------------ */
+
+const projects: ProjectItem[] = [
+  {
+    id: "trudoc",
+    number: "01",
+    title: "TRUDOC",
+    category: "AI / Document Forensics",
+    summary:
+      "An AI-powered document forgery detection and forensic audit platform combining deterministic analysis engines with multimodal vision inspection.",
+    role: "Full-Stack & Applied AI Engineering",
+    technologies: [
+      "React",
+      "Vite",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Google Gemini Vision API",
+      "pdfjs-dist",
+    ],
+    keyContributions: [
+      "Contributed to migrating the platform from an early Supabase prototype to a structured PERN architecture.",
+      "Helped shape core product architecture across ingestion, analysis orchestration, and reviewer workflows.",
+      "Independently implemented major modules, including the document upload workflow and end-to-end AI analysis pipeline.",
+      "Worked on deterministic document-analysis engines paired with Gemini-powered vision inspection.",
+      "Built forensic document previews, case history, audit trails, and structured review workflows.",
+    ],
+    outcomes: [
+      "Unified deterministic checks and multimodal AI vision analysis inside a single auditable review interface.",
+      "Transitioned prototype foundations into a maintainable PostgreSQL + Express + React codebase with full case traceability.",
+    ],
+    visualNote: "Illustrative interface — synthetic sample data.",
+    caseStudy: {
+      period: "2026",
+      context: "Built at VerifyShield",
+      team: "Product & engineering team at VerifyShield",
+      problem: [
+        "Background verification depends on documents — payslips, offer letters, certificates — that are easy to edit and hard to check by eye at volume.",
+        "Reviewers need more than an opaque pass/fail score. They need to see where a document looks wrong, why it was flagged, and a record of who decided what.",
+      ],
+      owned: [
+        "Document upload workflow — from file intake through storage and analysis kick-off.",
+        "End-to-end AI analysis pipeline connecting the backend to Gemini Vision.",
+        "Forensic document previews rendered with pdfjs-dist, with flagged regions shown in context.",
+        "Case history, audit trails and the reviewer workflow.",
+      ],
+      contributed: [
+        "Migration from the Supabase prototype to a PERN (PostgreSQL, Express, React, Node.js) architecture.",
+        "Overall product architecture, including the approach of pairing deterministic engines with AI vision.",
+        "Deterministic document-analysis engines.",
+      ],
+      architecture: [
+        {
+          layer: "Interface",
+          tech: "React · Vite · TypeScript · pdfjs-dist",
+          detail:
+            "Upload flow, case list, and a forensic preview that renders PDF pages and overlays flagged regions next to their findings.",
+        },
+        {
+          layer: "Application API",
+          tech: "Node.js · Express",
+          detail:
+            "Accepts uploads, orchestrates analysis runs, and exposes case, finding and audit endpoints to the interface.",
+        },
+        {
+          layer: "Analysis",
+          tech: "Deterministic engines · Google Gemini Vision API",
+          detail:
+            "Rule-based engines inspect the file itself; Gemini Vision inspects rendered pages. Both produce findings in a common shape.",
+        },
+        {
+          layer: "Data",
+          tech: "PostgreSQL",
+          detail:
+            "Relational model for documents, analysis runs, findings, case history and reviewer audit events.",
+        },
+      ],
+      flow: [
+        { step: "Upload", detail: "A reviewer uploads a document into a case." },
+        { step: "Deterministic checks", detail: "Rule-based engines analyse the file." },
+        { step: "Vision analysis", detail: "Rendered pages are inspected with Gemini Vision." },
+        { step: "Findings", detail: "Results are merged and pinned to page regions." },
+        { step: "Review", detail: "A human reviews, decides, and every step is logged." },
+      ],
+      decisions: [
+        {
+          title: "Move off the prototype stack",
+          detail:
+            "The Supabase prototype proved the idea. Moving to Express and PostgreSQL gave the team direct control over the analysis pipeline and the audit data model.",
+        },
+        {
+          title: "Deterministic engines alongside AI",
+          detail:
+            "Pairing rule-based checks with Gemini Vision means findings are not driven by a single model, and each signal can be traced to where it came from.",
+        },
+        {
+          title: "Evidence in context",
+          detail:
+            "Findings are shown on the rendered page rather than in a separate report, so a reviewer can see exactly what was flagged before deciding.",
+        },
+        {
+          title: "Humans make the call",
+          detail:
+            "The system flags; reviewers decide. Case history and audit trails keep a record of every decision.",
+        },
+      ],
+      outcomes: [
+        "A working upload → analysis → review workflow on a maintainable PERN codebase.",
+        "Deterministic and AI vision findings presented together in one auditable review interface.",
+        "When shaping the product approach, the targets were roughly 70% lower projected cost and 50% shorter development time. These are planning projections, not measured results.",
+      ],
+    },
+  },
+  {
+    id: "verifyshield",
+    number: "02",
+    title: "VERIFYSHIELD",
+    category: "Enterprise SaaS / Full-Stack Engineering",
+    summary:
+      "A multi-portal background verification platform spanning public web presence, client dashboards, operations consoles, and automated candidate workflows.",
+    role: "Full Stack Developer · Intern → Part-time",
+    technologies: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "Redis",
+      "WhatsApp API",
+    ],
+    keyContributions: [
+      "Led the end-to-end revamp of the public-facing corporate website.",
+      "Reduced initial application loading time by 70%.",
+      "Owned user flows and frontend for the Operations Dashboard; independently built an end-to-end Customer Success Dashboard.",
+      "Developed and enhanced 3+ verification workflows across the platform's portals.",
+      "Built an in-house WhatsApp API integration and automated candidate reminder workflows.",
+      "Developed billing and invoicing workflows, and hardened security through sanitization, secure headers, upload validation, session management and rate limiting.",
+    ],
+    outcomes: [
+      "70% reduction in initial application loading time.",
+      "WhatsApp notifications and reminders handled in-house, without a third-party WhatsApp solution partner.",
+      "Consolidated client-level summaries for stakeholders through the Customer Success Dashboard.",
+    ],
+    visualNote:
+      "Illustrative interface — summarises shipped work, not a production screenshot.",
+    caseStudy: {
+      period: "June 2026 – Present",
+      context: "VerifyShield Pvt. Ltd., Hyderabad",
+      team: "VerifyShield technology team",
+      problem: [
+        "Background verification runs across several audiences at once: prospective clients on the public site, client teams tracking cases, operations staff processing them, and candidates who need to submit documents on time.",
+        "The public website was a legacy interface that loaded slowly and didn't reflect the product. Candidate follow-ups — especially for blue-collar workforce verification — slowed turnaround.",
+      ],
+      owned: [
+        "End-to-end revamp of the public-facing website — product presentation, UI/UX, architecture and frontend.",
+        "Performance work that cut initial application load time by 70%.",
+        "User flows and frontend for the Operations Dashboard.",
+        "The Customer Success Dashboard, built end-to-end.",
+        "An in-house WhatsApp API integration with candidate reminder workflows.",
+      ],
+      contributed: [
+        "3+ verification workflows across the enterprise platform.",
+        "Billing and invoicing workflows.",
+        "Security hardening, reporting improvements and database performance.",
+        "API integrations and coordination with external technology vendors.",
+      ],
+      architecture: [
+        {
+          layer: "Public website",
+          tech: "React · Next.js · TypeScript",
+          detail:
+            "Rebuilt corporate site presenting the platform as a modern AI SaaS product, optimised for first load.",
+        },
+        {
+          layer: "Portals & dashboards",
+          tech: "React · TypeScript",
+          detail:
+            "Client, operations and customer success views over verification cases, reporting, billing and invoicing.",
+        },
+        {
+          layer: "Services",
+          tech: "Node.js · Express.js · WhatsApp API",
+          detail:
+            "Verification workflow logic, billing, and the in-house WhatsApp notification and reminder service.",
+        },
+        {
+          layer: "Data & security",
+          tech: "PostgreSQL · Redis",
+          detail:
+            "Case and reporting data, with sanitization, secure headers, upload validation, session management and rate limiting in front.",
+        },
+      ],
+      flow: [
+        { step: "Case created", detail: "A client starts a verification." },
+        { step: "Candidate notified", detail: "WhatsApp message sent in-house." },
+        { step: "Reminders", detail: "Automated follow-ups until documents arrive." },
+        { step: "Verification", detail: "Operations works the case through its workflow." },
+        { step: "Reporting & billing", detail: "Dashboards, reports and invoices update." },
+      ],
+      decisions: [
+        {
+          title: "Treat performance as a product feature",
+          detail:
+            "The 70% faster initial load came from a set of specific changes: converting the logo to SVG, disabling production source maps, lazy loading, precompiling heavy UI libraries, and self-hosting external fonts and dependencies.",
+        },
+        {
+          title: "Build WhatsApp in-house",
+          detail:
+            "Instead of going through a third-party WhatsApp API solution partner, the integration was built in-house — aiming for lower integration cost and faster turnaround for blue-collar workforce verification.",
+        },
+        {
+          title: "One view per stakeholder",
+          detail:
+            "The Customer Success Dashboard brings client-level summaries and operational insights into one place, instead of stakeholders piecing them together from operational screens.",
+        },
+        {
+          title: "Harden the edges",
+          detail:
+            "Because the platform handles sensitive documents, input sanitization, secure headers, upload validation, session management and rate limiting were added across the portals.",
+        },
+      ],
+      outcomes: [
+        "Initial application loading time reduced by 70%.",
+        "A rebuilt public website that presents VerifyShield as a modern AI SaaS product.",
+        "Candidate notifications and reminders running on an in-house WhatsApp integration.",
+        "An end-to-end Customer Success Dashboard, plus an Operations Dashboard with redesigned user flows.",
+      ],
+    },
+  },
+  {
+    id: "altcred",
+    number: "03",
+    title: "ALTCRED",
+    category: "Machine Learning / Explainable AI",
+    summary:
+      "An explainable alternative credit-scoring platform pairing deterministic policy rules with Random Forest modeling and SHAP interpretability.",
+    role: "Contributor · Full-Stack & ML",
+    credit: "Team project · original repository by Archisman-NC",
+    technologies: [
+      "Next.js",
+      "Node.js",
+      "FastAPI",
+      "scikit-learn",
+      "SHAP",
+      "PostgreSQL",
+      "Docker",
+    ],
+    keyContributions: [
+      "Contributed to a team-built alternative credit-scoring platform; the original repository is owned by Archisman-NC.",
+      "Worked on combining rule-based evaluation with Random Forest predictions for credit-risk assessment.",
+      "Worked with SHAP-based explanations to make model predictions more interpretable.",
+      "Contributed to the multi-service architecture and its documentation.",
+    ],
+    outcomes: [
+      "An end-to-end scoring flow where each prediction comes with feature-level SHAP explanations.",
+      "Clear service boundaries between the Next.js interface, Node.js API and FastAPI inference service.",
+    ],
+    links: [
+      { label: "Live demo", href: "https://alt-cred-1adk.vercel.app/" },
+      {
+        label: "Original repository",
+        href: "https://github.com/Archisman-NC/AltCred",
+      },
+      {
+        label: "My commits",
+        href: "https://github.com/Archisman-NC/AltCred/commits?author=yashpss01",
+      },
+    ],
+    visualNote: "Illustrative interface — synthetic sample cases.",
+    caseStudy: {
+      period: "September 2025",
+      context: "Team project",
+      team: "Built with a team; repository owned by Archisman-NC",
+      note:
+        "AltCred is a team project. The original repository belongs to Archisman-NC, and this page describes the project as a whole along with the parts I contributed to. My individual commits are linked above.",
+      problem: [
+        "Traditional credit scoring leans on bureau history, which leaves thin-file applicants underserved.",
+        "Machine-learning models can use alternative signals, but lenders and applicants need to understand why a decision was made.",
+      ],
+      owned: [],
+      contributed: [
+        "Combining rule-based evaluation with a Random Forest model for credit-risk assessment.",
+        "SHAP-based explanations that make model predictions interpretable.",
+        "The multi-service architecture spanning web app, backend APIs and ML inference.",
+        "Project documentation, including the fallback and monitoring design.",
+      ],
+      architecture: [
+        {
+          layer: "Web application",
+          tech: "Next.js",
+          detail: "Shows scoring outcomes alongside feature-level explanations.",
+        },
+        {
+          layer: "Backend API",
+          tech: "Node.js · PostgreSQL",
+          detail: "Coordinates requests between the interface and the ML service and stores records.",
+        },
+        {
+          layer: "ML inference",
+          tech: "FastAPI · scikit-learn · SHAP",
+          detail: "Runs rule checks, Random Forest prediction and SHAP explanation generation.",
+        },
+        {
+          layer: "Runtime",
+          tech: "Docker",
+          detail: "Services run as containers, with fallback and monitoring documented in the design.",
+        },
+      ],
+      flow: [
+        { step: "Applicant data", detail: "Alternative financial signals come in." },
+        { step: "Rule evaluation", detail: "Explicit policy rules run first." },
+        { step: "Model prediction", detail: "A Random Forest estimates credit risk." },
+        { step: "Explanation", detail: "SHAP attributes the prediction to features." },
+        { step: "Decision view", detail: "Result and reasons are shown together." },
+      ],
+      decisions: [
+        {
+          title: "Rules and model together",
+          detail:
+            "Rule-based evaluation keeps explicit policy checks visible, while the Random Forest captures patterns rules would miss.",
+        },
+        {
+          title: "Explain every prediction",
+          detail:
+            "SHAP values attach feature-level reasons to each score, so a decision can be understood rather than just accepted.",
+        },
+        {
+          title: "Separate the ML service",
+          detail:
+            "Running inference in its own FastAPI service keeps Python ML code apart from the web stack and lets each part evolve independently.",
+        },
+      ],
+      outcomes: [
+        "A working demo of explainable alternative credit scoring.",
+        "Each prediction paired with feature-level SHAP explanations.",
+      ],
+    },
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/*  Experience                                                         */
+/* ------------------------------------------------------------------ */
+
+const experience: ExperienceItem[] = [
+  {
+    id: "verifyshield",
+    company: "VerifyShield",
+    legalName: "Verify Shield Pvt. Ltd.",
+    location: "Hyderabad, India",
+    period: "June 2026 – Present",
+    roles: [
+      {
+        title: "Full Stack Developer",
+        type: "Part-time",
+        period: "1 December 2026 – Present",
+        current: true,
+      },
+      {
+        title: "Full Stack Developer Intern",
+        type: "Internship",
+        period: "June 2026 – November 2026",
+      },
+    ],
+    summary:
+      "Owned production features across VerifyShield's public website and internal verification portals — balancing product judgment, frontend performance, backend reliability and security. After the internship, I continued with the team part-time from 1 December 2026.",
+    highlights: [
+      "Led the end-to-end revamp of the public-facing website, turning a legacy interface into a modern AI SaaS experience — owning product presentation, UI/UX, architecture and frontend.",
+      "Reduced initial application loading time by 70% through SVG logo conversion, disabling production source maps, lazy loading, precompiling heavy UI libraries, and self-hosting fonts and dependencies.",
+      "Owned user flows and frontend for the Operations Dashboard, and independently built an end-to-end Customer Success Dashboard with consolidated client-level summaries.",
+      "Developed and enhanced 3+ verification workflows, plus billing and invoicing workflows, across the enterprise platform.",
+      "Built an in-house WhatsApp API integration — without third-party solution partners — with candidate reminder workflows aimed at faster turnaround.",
+      "Hardened security through input sanitization, secure headers, upload validation, session management and rate limiting.",
+    ],
+    pillars: [
+      "End-to-End Ownership",
+      "Cross-Functional Collaboration",
+      "Product & UX Execution",
+      "Performance & Security",
+    ],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/*  Site content                                                       */
+/* ------------------------------------------------------------------ */
+
+const skills: SkillGroup[] = [
+  { index: "01", category: "Languages", items: ["TypeScript", "JavaScript", "Python", "SQL"] },
+  {
+    index: "02",
+    category: "Frontend",
+    items: ["React", "Next.js", "Vite", "Tailwind CSS", "Framer Motion", "pdfjs-dist"],
+  },
+  {
+    index: "03",
+    category: "Backend",
+    items: ["Node.js", "Express.js", "FastAPI", "REST APIs", "Session & Rate-Limit Security"],
+  },
+  {
+    index: "04",
+    category: "Databases",
+    items: ["PostgreSQL", "MongoDB", "Prisma", "TypeORM", "Redis"],
+  },
+  {
+    index: "05",
+    category: "AI / ML",
+    items: ["Google Gemini API", "Generative AI", "scikit-learn", "SHAP", "Explainable AI"],
+  },
+  {
+    index: "06",
+    category: "Tools & Infrastructure",
+    items: ["Docker", "Git", "GitHub", "Multi-Service Architecture"],
+  },
+];
+
+const contactLinks: ContactLink[] = [
+  {
+    id: "email",
+    label: "Email",
+    displayValue: "yashpratap0143@gmail.com",
+    href: "mailto:yashpratap0143@gmail.com",
+    copyValue: "yashpratap0143@gmail.com",
+    isPlaceholder: false,
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    displayValue: "in/yash-pratap-singh-solanki",
+    href: "https://www.linkedin.com/in/yash-pratap-singh-solanki-49594131b/",
+    isPlaceholder: false,
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    displayValue: "github.com/yashpss01",
+    href: "https://github.com/yashpss01",
+    isPlaceholder: false,
+  },
+];
+
+const availability: AvailabilityConfig = {
+  activelyLooking: false,
+  activeLabel: "Available for select roles",
+  neutralLabel: "Pune, IN · Building & studying",
+  timezone: "Asia/Kolkata",
+};
+
 export const portfolioData = {
   person: {
     name: "Yash Pratap Singh Solanki",
@@ -73,12 +553,7 @@ export const portfolioData = {
     copyrightYear: 2026,
   },
 
-  availability: {
-    activelyLooking: false,
-    activeLabel: "Available for select roles",
-    neutralLabel: "Pune, IN · Building & studying",
-    timezone: "Asia/Kolkata",
-  } satisfies AvailabilityConfig,
+  availability,
 
   navigation: [
     { label: "Work", href: "#work" },
@@ -89,194 +564,14 @@ export const portfolioData = {
 
   hero: {
     eyebrow: "SOFTWARE ENGINEER / PUNE, INDIA",
-    headlineLines: [
-      { text: "Building things", accent: false },
-      { text: "for the", accent: false },
-      { text: "digital world.", accent: true },
-    ],
     introduction:
       "I'm Yash — a software engineer interested in building thoughtful products across full-stack engineering and applied AI.",
     primaryCta: { label: "View selected work", href: "#work" },
     secondaryCta: { label: "Get in touch", href: "#contact" },
   },
 
-  projects: [
-    {
-      id: "trudoc",
-      number: "01",
-      title: "TRUDOC",
-      category: "AI / Document Forensics",
-      summary:
-        "An AI-powered document forgery detection and forensic audit platform combining deterministic analysis engines with multimodal vision inspection.",
-      role: "Full-Stack & Applied AI Engineering",
-      technologies: [
-        "React",
-        "Vite",
-        "TypeScript",
-        "Node.js",
-        "Express",
-        "PostgreSQL",
-        "Google Gemini Vision API",
-        "pdfjs-dist",
-      ],
-      keyContributions: [
-        "Contributed to migrating the platform from an early Supabase prototype to a structured PERN architecture.",
-        "Helped shape core product architecture across ingestion, analysis orchestration, and reviewer workflows.",
-        "Independently implemented major modules, including the document upload workflow and end-to-end AI analysis pipeline.",
-        "Worked on deterministic document-analysis engines paired with Gemini-powered vision inspection.",
-        "Built forensic document previews, case history, audit trails, and structured review workflows.",
-      ],
-      outcomes: [
-        "Unified deterministic checks and multimodal AI vision analysis inside a single auditable review interface.",
-        "Transitioned prototype foundations into a maintainable PostgreSQL + Express + React codebase with full case traceability.",
-      ],
-      caseStudy: {
-        context:
-          "Document verification teams need more than an opaque pass/fail score—they require inspectable visual evidence, repeatable deterministic checks, and a clear audit trail for every review decision.",
-        architecture: [
-          "React + Vite + TypeScript frontend rendering multi-page PDF canvases via pdfjs-dist with interactive region overlays.",
-          "Node.js + Express backend orchestrating file ingestion, deterministic forensic analyzers, and Google Gemini Vision API calls.",
-          "PostgreSQL relational schema modeling documents, analysis runs, region findings, case history, and reviewer audit logs.",
-        ],
-        contributions: [
-          "Migrated prototype data access and workflows off Supabase into a dedicated PostgreSQL and Express service layer.",
-          "Designed and built the document upload pipeline, analysis job flow, and structured findings presentation.",
-          "Implemented deterministic document checks alongside Gemini Vision inspection so automated signals remain explainable.",
-          "Engineered forensic PDF previewing, case history timelines, audit trails, and human-in-the-loop review states.",
-        ],
-        outcomes: [
-          "Replaced fragile prototype coupling with a modular PERN architecture tailored for forensic auditability.",
-          "Delivered end-to-end upload, inspection, and review workflows capable of surfacing granular anomalies in context.",
-        ],
-      },
-    },
-    {
-      id: "verifyshield",
-      number: "02",
-      title: "VERIFYSHIELD",
-      category: "Enterprise SaaS / Full-Stack Engineering",
-      summary:
-        "A multi-portal background verification platform spanning public web presence, client dashboards, operations consoles, and automated candidate workflows.",
-      role: "Full Stack Developer Intern",
-      technologies: [
-        "React",
-        "Next.js",
-        "TypeScript",
-        "Node.js",
-        "Express.js",
-        "PostgreSQL",
-        "Redis",
-        "WhatsApp Integration",
-      ],
-      keyContributions: [
-        "Led the end-to-end revamp of the public-facing corporate website.",
-        "Reduced initial application loading time by 70%.",
-        "Built and enhanced verification workflows across multiple enterprise portals.",
-        "Independently implemented an in-house WhatsApp notification service and automated candidate reminder workflows.",
-        "Developed billing and invoicing workflows alongside analytics dashboards and reporting improvements.",
-        "Strengthened application security via input sanitization, secure headers, upload validation, session management, and rate limiting.",
-      ],
-      outcomes: [
-        "70% reduction in initial application loading time across core web surfaces.",
-        "Replaced manual follow-up friction with an in-house WhatsApp notification and candidate reminder service.",
-        "Hardened multi-portal security posture and improved database query and reporting performance.",
-      ],
-      caseStudy: {
-        context:
-          "Enterprise background verification operates across distinct stakeholder portals—clients submitting cases, operations teams auditing records, and candidates completing submissions—where reliability, performance, and security are non-negotiable.",
-        architecture: [
-          "Multi-portal web architecture separating corporate marketing, client workspaces, operational verification tools, and candidate flows.",
-          "In-house WhatsApp notification pipeline managing event-driven candidate alerts and scheduled reminder sequences.",
-          "Security middleware layer enforcing payload sanitization, strict HTTP security headers, upload validation, session controls, and rate limiting.",
-        ],
-        contributions: [
-          "Owned the complete redesign and engineering execution of the public-facing corporate site.",
-          "Profiled rendering and payload bottlenecks to cut initial application load time by 70%.",
-          "Engineered verification workflow enhancements, billing and invoicing flows, and reporting dashboards across portals.",
-          "Built the in-house WhatsApp messaging and reminder service from scratch to streamline candidate turnaround.",
-          "Audited and hardened endpoints, upload handling, session lifecycle, and database query performance.",
-        ],
-        outcomes: [
-          "70% faster initial application load time.",
-          "Unified billing, invoicing, reporting, and automated candidate outreach under dependable internal engineering ownership.",
-        ],
-      },
-    },
-    {
-      id: "altcred",
-      number: "03",
-      title: "ALTCRED",
-      category: "Machine Learning / Explainable AI",
-      summary:
-        "An explainable alternative credit-scoring platform pairing deterministic policy rules with Random Forest modeling and SHAP interpretability.",
-      role: "Full-Stack & ML Systems Contributor",
-      links: [
-        { label: "Live demo", href: "https://alt-cred-1adk.vercel.app/" },
-        { label: "Source on GitHub", href: "https://github.com/yashpss01/AltCred" },
-      ],
-      technologies: [
-        "Next.js",
-        "Node.js",
-        "FastAPI",
-        "scikit-learn",
-        "SHAP",
-        "PostgreSQL",
-        "Docker",
-      ],
-      keyContributions: [
-        "Contributed to a team-built alternative credit-scoring platform engineered for transparent underwriting decisions.",
-        "Combined deterministic rule-based evaluation with Random Forest risk predictions.",
-        "Applied SHAP-based explanations to surface feature-level model interpretability for every assessment.",
-        "Contributed to the multi-service Dockerized architecture and technical documentation.",
-      ],
-      outcomes: [
-        "Bridged machine learning scoring with transparent, per-feature SHAP rationales alongside explicit rule-engine checks.",
-        "Maintained clean service boundaries between the Next.js interface, Node.js orchestration layer, and FastAPI inference service.",
-      ],
-      caseStudy: {
-        context:
-          "Traditional credit models often exclude thin-file applicants, while black-box ML models fail transparency expectations. AltCred was built by a collaborative team to combine structured rule evaluation with interpretable machine learning.",
-        architecture: [
-          "Next.js frontend presenting evaluation outcomes, risk breakdowns, and feature-level SHAP attributions.",
-          "Node.js API layer coordinating requests and persisting records in PostgreSQL.",
-          "FastAPI + scikit-learn ML microservice running rule checks, Random Forest inference, and SHAP explanation generation, containerized with Docker.",
-        ],
-        contributions: [
-          "Worked across the team-built scoring pipeline integrating rule-based gates with Random Forest outputs.",
-          "Implemented and integrated SHAP explanation values so each decision exposes contributing factors.",
-          "Contributed to multi-service Docker composition and clear cross-service engineering documentation.",
-        ],
-        outcomes: [
-          "Demonstrated an end-to-end explainable scoring workflow where every model prediction is accompanied by legible feature impact.",
-        ],
-      },
-    },
-  ] satisfies ProjectItem[],
-
-  experience: [
-    {
-      id: "verifyshield-intern",
-      company: "VerifyShield",
-      role: "Full Stack Developer Intern",
-      period: "June 2026 – November 2026",
-      continuation: "Followed by part-time continuation",
-      location: "Enterprise SaaS / Multi-Portal Platform",
-      summary:
-        "Owned production features across VerifyShield's public web platform and internal verification portals—balancing product judgment, frontend performance, backend reliability, and application security.",
-      highlights: [
-        "Led the end-to-end revamp of the public-facing corporate website and reduced initial application loading time by 70%.",
-        "Built and evolved verification workflows, dashboards, reporting views, and billing & invoicing pipelines across multiple portals.",
-        "Independently architected and shipped an in-house WhatsApp notification service with automated candidate reminder workflows.",
-        "Hardened platform security through input sanitization, secure headers, upload validation, session management, and rate limiting while optimizing database performance.",
-      ],
-      pillars: [
-        "End-to-End Ownership",
-        "Cross-Functional Collaboration",
-        "Product & UX Execution",
-        "Performance & Security",
-      ],
-    },
-  ] satisfies ExperienceItem[],
+  projects,
+  experience,
 
   about: {
     paragraphs: [
@@ -293,43 +588,11 @@ export const portfolioData = {
     },
   },
 
-  toolkit: [
-    {
-      index: "01",
-      category: "Languages",
-      items: ["TypeScript", "JavaScript", "Python", "SQL"],
-    },
-    {
-      index: "02",
-      category: "Frontend",
-      items: ["React", "Next.js", "Vite", "Tailwind CSS", "Framer Motion", "pdfjs-dist"],
-    },
-    {
-      index: "03",
-      category: "Backend",
-      items: ["Node.js", "Express.js", "FastAPI", "REST APIs", "Session & Rate-Limit Security"],
-    },
-    {
-      index: "04",
-      category: "Databases",
-      items: ["PostgreSQL", "MongoDB", "Prisma", "TypeORM", "Redis"],
-    },
-    {
-      index: "05",
-      category: "AI / ML",
-      items: ["Google Gemini API", "Generative AI", "scikit-learn", "SHAP", "Explainable AI"],
-    },
-    {
-      index: "06",
-      category: "Tools & Infrastructure",
-      items: ["Docker", "Git", "GitHub", "Multi-Service Architecture"],
-    },
-  ] satisfies SkillGroup[],
+  toolkit: skills,
 
   recognition: {
     title: "Letter of Recommendation",
     issuer: "VerifyShield",
-    subtitle: "Formal recognition following Full Stack Developer Internship",
     description:
       "Recommends my work on VerifyShield's corporate website and its SaaS background verification platform, spanning frontend and backend development, third-party API integrations, and coordination with external technology vendors.",
     signatory: "Tanishq Pradhan, Lead – Customer Success",
@@ -341,29 +604,10 @@ export const portfolioData = {
     headline: "Have something interesting in mind?",
     supporting:
       "I'm always interested in good problems, thoughtful products and interesting people to build with.",
-    links: [
-      {
-        id: "email",
-        label: "Email",
-        displayValue: "yashpratap0143@gmail.com",
-        href: "mailto:yashpratap0143@gmail.com",
-        copyValue: "yashpratap0143@gmail.com",
-        isPlaceholder: false,
-      },
-      {
-        id: "linkedin",
-        label: "LinkedIn",
-        displayValue: "in/yash-pratap-singh-solanki",
-        href: "https://www.linkedin.com/in/yash-pratap-singh-solanki-49594131b/",
-        isPlaceholder: false,
-      },
-      {
-        id: "github",
-        label: "GitHub",
-        displayValue: "github.com/yashpss01",
-        href: "https://github.com/yashpss01",
-        isPlaceholder: false,
-      },
-    ] satisfies ContactLink[],
+    links: contactLinks,
   },
-} as const;
+};
+
+export function getProject(slug: string): ProjectItem | undefined {
+  return projects.find((p) => p.id === slug);
+}
