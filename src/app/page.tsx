@@ -33,15 +33,17 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Navbar />
-      <main id="main-content">
-        <Hero />
-        <SelectedWork />
-        <Experience />
-        <About />
-        <TechnicalToolkit />
-        <Recognition />
-      </main>
-      <Contact />
+      <div className="md:pl-[76px]">
+        <main id="main-content">
+          <Hero />
+          <SelectedWork />
+          <Experience />
+          <About />
+          <TechnicalToolkit />
+          <Recognition />
+        </main>
+        <Contact />
+      </div>
     </>
   );
 }

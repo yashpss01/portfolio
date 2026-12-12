@@ -68,7 +68,11 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="bg-paper pt-24 pb-20 sm:pt-28 md:pb-28">
+      <div className="md:pl-[76px]">
+        <main
+          id="main-content"
+          className="bg-paper pt-20 pb-20 sm:pt-24 md:pt-12 md:pb-28"
+        >
         <div id="top" className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           {/* Top Breadcrumb Rail */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-rule pb-4 font-mono text-[11px] uppercase tracking-[0.15em]">
@@ -473,8 +477,9 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             </div>
           </nav>
         </div>
-      </main>
-      <Contact />
+        </main>
+        <Contact />
+      </div>
     </>
   );
 }

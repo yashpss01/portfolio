@@ -18,7 +18,7 @@ export function Hero() {
     <section
       id="top"
       aria-label="Introduction"
-      className="relative flex min-h-[100svh] flex-col justify-between pt-24 pb-10 sm:pt-28 sm:pb-12"
+      className="relative flex min-h-[100svh] flex-col justify-between pt-20 pb-10 sm:pt-24 md:pt-10 sm:pb-12"
     >
       {/* Subtle architectural vertical margin lines on desktop */}
       <div
