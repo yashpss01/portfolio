@@ -63,6 +63,11 @@ export interface ExperienceRole {
   current?: boolean;
 }
 
+export interface ExperienceHighlight {
+  area: string;
+  detail: string;
+}
+
 export interface ExperienceItem {
   id: string;
   company: string;
@@ -71,7 +76,7 @@ export interface ExperienceItem {
   period: string;
   roles: ExperienceRole[];
   summary: string;
-  highlights: string[];
+  highlights: ExperienceHighlight[];
   pillars: string[];
 }
 
@@ -225,17 +230,14 @@ const projects: ProjectItem[] = [
       "WhatsApp API",
     ],
     keyContributions: [
-      "Led the end-to-end revamp of the public-facing corporate website.",
-      "Reduced initial application loading time by 70%.",
-      "Owned user flows and frontend for the Operations Dashboard; independently built an end-to-end Customer Success Dashboard.",
-      "Developed and enhanced 3+ verification workflows across the platform's portals.",
-      "Built an in-house WhatsApp API integration and automated candidate reminder workflows.",
-      "Developed billing and invoicing workflows, and hardened security through sanitization, secure headers, upload validation, session management and rate limiting.",
+      "Architected and shipped the corporate web revamp alongside a 70% reduction in initial application load time.",
+      "Built the Customer Success Dashboard end-to-end and engineered verification, reporting, billing, and invoicing workflows across portals.",
+      "Engineered an in-house WhatsApp notification service and candidate reminder pipeline without relying on third-party BSPs.",
+      "Hardened multi-portal security through input sanitization, secure HTTP headers, upload validation, session controls, rate limiting, and query tuning.",
     ],
     outcomes: [
-      "70% reduction in initial application loading time.",
-      "WhatsApp notifications and reminders handled in-house, without a third-party WhatsApp solution partner.",
-      "Consolidated client-level summaries for stakeholders through the Customer Success Dashboard.",
+      "70% faster initial application loading across core web surfaces.",
+      "Multi-portal visibility unifying client summaries, operations queues, billing, and automated candidate outreach.",
     ],
     visualNote:
       "Illustrative interface — summarises shipped work, not a production screenshot.",
@@ -459,14 +461,38 @@ const experience: ExperienceItem[] = [
       },
     ],
     summary:
-      "Owned production features across VerifyShield's public website and internal verification portals — balancing product judgment, frontend performance, backend reliability and security. After the internship, I continued with the team part-time from 1 December 2026.",
+      "Joined VerifyShield's Technology Team as a Full Stack Developer Intern (June–November 2026) and continued part-time from 1 December 2026 — spanning product architecture, UI/UX, full-stack engineering, performance optimization, and external vendor integrations.",
     highlights: [
-      "Led the end-to-end revamp of the public-facing website, turning a legacy interface into a modern AI SaaS experience — owning product presentation, UI/UX, architecture and frontend.",
-      "Reduced initial application loading time by 70% through SVG logo conversion, disabling production source maps, lazy loading, precompiling heavy UI libraries, and self-hosting fonts and dependencies.",
-      "Owned user flows and frontend for the Operations Dashboard, and independently built an end-to-end Customer Success Dashboard with consolidated client-level summaries.",
-      "Developed and enhanced 3+ verification workflows, plus billing and invoicing workflows, across the enterprise platform.",
-      "Built an in-house WhatsApp API integration — without third-party solution partners — with candidate reminder workflows aimed at faster turnaround.",
-      "Hardened security through input sanitization, secure headers, upload validation, session management and rate limiting.",
+      {
+        area: "TruDoc Product Architecture",
+        detail:
+          "Architected the TruDoc document-forensics product approach — evaluating technical architecture and implementation trade-offs around planning targets of 70% lower projected costs and 50% shorter development time — and helped migrate it from prototype to a structured PERN stack.",
+      },
+      {
+        area: "In-House WhatsApp Integration (Blue-Collar TAT)",
+        detail:
+          "Built an in-house WhatsApp API integration without third-party WhatsApp API solution partners, targeting lower integration costs and reduced turnaround time (TAT) for blue-collar workforce verification workflows.",
+      },
+      {
+        area: "Frontend Performance Engineering",
+        detail:
+          "Reduced initial application loading time by 70% through SVG logo conversion, disabling production source maps, lazy loading, precompiling heavy UI libraries, and self-hosting external fonts and dependencies.",
+      },
+      {
+        area: "Operations & Customer Success Dashboards",
+        detail:
+          "Owned user-flow design and frontend implementation for the Operations Dashboard, independently built an end-to-end Customer Success Dashboard for consolidated client-level summaries and operational insights, and translated operational requirements into 3+ verification workflows.",
+      },
+      {
+        area: "Public Website Modernization",
+        detail:
+          "Led the end-to-end revamp of the public-facing corporate website, transforming a legacy interface into a modern AI SaaS experience with ownership spanning product presentation, UI/UX, architecture, and frontend implementation.",
+      },
+      {
+        area: "Third-Party APIs, Vendor Coordination & Security",
+        detail:
+          "Integrated third-party APIs and coordinated technical requirements and implementation with external technology vendors, while shipping billing workflows and strengthening platform security across portals.",
+      },
     ],
     pillars: [
       "End-to-End Ownership",

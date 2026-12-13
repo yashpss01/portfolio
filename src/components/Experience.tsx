@@ -97,15 +97,20 @@ export function Experience() {
                     <ul className="mt-8 divide-y divide-rule border-y border-rule">
                       {item.highlights.map((highlight, idx) => (
                         <li
-                          key={highlight}
+                          key={highlight.area}
                           className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-baseline"
                         >
                           <span className="font-mono text-[11px] text-olive sm:col-span-1">
                             {String(idx + 1).padStart(2, "0")}
                           </span>
-                          <p className="text-sm leading-[1.65] text-ink-secondary sm:col-span-11 sm:text-[15px]">
-                            {highlight}
-                          </p>
+                          <div className="sm:col-span-11">
+                            <p className="font-sans text-[15px] font-medium tracking-[-0.01em] text-ink">
+                              {highlight.area}
+                            </p>
+                            <p className="mt-1 text-sm leading-[1.65] text-ink-secondary sm:text-[15px]">
+                              {highlight.detail}
+                            </p>
+                          </div>
                         </li>
                       ))}
                     </ul>
