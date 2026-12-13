@@ -154,7 +154,11 @@ export function Navbar() {
           setHovered(false);
           setHoveredHref(null);
         }}
-        onFocusCapture={() => setFocusWithin(true)}
+        onFocusCapture={(e) => {
+          if (e.target.matches(":focus-visible")) {
+            setFocusWithin(true);
+          }
+        }}
         onBlurCapture={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
             setFocusWithin(false);
@@ -181,13 +185,13 @@ export function Navbar() {
         </div>
 
         {/* TOP: Identity Monogram -> Expanded Wordmark + Pin Control */}
-        <div className="border-b border-rule px-4 py-5">
-          <div className="flex items-center justify-between gap-2">
+        <div className="relative border-b border-rule px-[18px] py-5">
+          <div className="flex items-center">
             {isHome ? (
               <a
                 href="#top"
                 aria-label="Yash Pratap Singh Solanki — Back to top"
-                className="group flex items-center gap-3 overflow-hidden"
+                className="group flex shrink-0 items-center gap-3"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-ink font-sans text-base font-bold tracking-[-0.04em] text-accent transition-colors duration-200 group-hover:bg-olive group-hover:text-paper">
                   Y.
@@ -202,7 +206,7 @@ export function Navbar() {
                     duration: prefersReducedMotion ? 0.01 : 0.24,
                     ease: EDITORIAL_EASE,
                   }}
-                  className="whitespace-nowrap"
+                  className="whitespace-nowrap pr-10"
                 >
                   <span className="block font-sans text-base font-bold tracking-[-0.04em] text-ink">
                     {portfolioData.person.wordmark}
@@ -216,7 +220,7 @@ export function Navbar() {
               <Link
                 href="/"
                 aria-label="Yash Pratap Singh Solanki — Home"
-                className="group flex items-center gap-3 overflow-hidden"
+                className="group flex shrink-0 items-center gap-3"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-ink font-sans text-base font-bold tracking-[-0.04em] text-accent transition-colors duration-200 group-hover:bg-olive group-hover:text-paper">
                   Y.
@@ -231,7 +235,7 @@ export function Navbar() {
                     duration: prefersReducedMotion ? 0.01 : 0.24,
                     ease: EDITORIAL_EASE,
                   }}
-                  className="whitespace-nowrap"
+                  className="whitespace-nowrap pr-10"
                 >
                   <span className="block font-sans text-base font-bold tracking-[-0.04em] text-ink">
                     {portfolioData.person.wordmark}
@@ -243,10 +247,18 @@ export function Navbar() {
               </Link>
             )}
 
-            {/* Pin / Collapse Toggle (visible when expanded) */}
+            {/* Pin / Collapse Toggle (anchored right when expanded so it never squeezes Y.) */}
             <motion.button
               type="button"
-              onClick={() => setPinned((prev) => !prev)}
+              onClick={(e) => {
+                if (pinned) {
+                  setPinned(false);
+                  setFocusWithin(false);
+                  e.currentTarget.blur();
+                } else {
+                  setPinned(true);
+                }
+              }}
               aria-pressed={pinned}
               aria-label={pinned ? "Unpin sidebar" : "Pin sidebar open"}
               title={pinned ? "Unpin sidebar" : "Pin sidebar open"}
@@ -256,7 +268,7 @@ export function Navbar() {
                 scale: isExpanded ? 1 : 0.85,
               }}
               transition={{ duration: prefersReducedMotion ? 0.01 : 0.2 }}
-              className={`flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center border font-mono text-[10px] transition-colors ${
+              className={`absolute right-4 flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center border font-mono text-[10px] transition-colors ${
                 pinned
                   ? "border-ink bg-ink text-accent"
                   : "border-rule bg-paper-elevated text-ink-secondary hover:border-ink hover:text-ink"

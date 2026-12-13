@@ -119,7 +119,7 @@ export function SectionHeader({
   dark = false,
 }: SectionHeaderProps) {
   return (
-    <div className="mb-14 md:mb-20">
+    <div className={title ? "mb-12 md:mb-16" : "mb-9 md:mb-12"}>
       <HairlineRule dark={dark} />
       <div className="mt-4 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.16em]">
         <div className="flex items-center gap-3">

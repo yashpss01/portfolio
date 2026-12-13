@@ -48,8 +48,10 @@ export interface ProjectItem {
   /** Short authorship line shown under the role (e.g. for team projects). */
   credit?: string;
   technologies: string[];
-  keyContributions: string[];
-  outcomes: string[];
+  /** Three strongest contributions shown on the landing page. */
+  contributions: string[];
+  /** Single verified measurable outcome, included only where backed by evidence. */
+  verifiedOutcome?: string;
   links?: ProjectLink[];
   /** Disclosure shown on the interface illustration. */
   visualNote: string;
@@ -77,7 +79,11 @@ export interface ExperienceItem {
   roles: ExperienceRole[];
   summary: string;
   highlights: ExperienceHighlight[];
-  pillars: string[];
+  projectRef?: {
+    note: string;
+    label: string;
+    href: string;
+  };
 }
 
 export interface SkillGroup {
@@ -118,16 +124,10 @@ const projects: ProjectItem[] = [
       "Google Gemini Vision API",
       "pdfjs-dist",
     ],
-    keyContributions: [
-      "Contributed to migrating the platform from an early Supabase prototype to a structured PERN architecture.",
-      "Helped shape core product architecture across ingestion, analysis orchestration, and reviewer workflows.",
-      "Independently implemented major modules, including the document upload workflow and end-to-end AI analysis pipeline.",
-      "Worked on deterministic document-analysis engines paired with Gemini-powered vision inspection.",
-      "Built forensic document previews, case history, audit trails, and structured review workflows.",
-    ],
-    outcomes: [
-      "Unified deterministic checks and multimodal AI vision analysis inside a single auditable review interface.",
-      "Transitioned prototype foundations into a maintainable PostgreSQL + Express + React codebase with full case traceability.",
+    contributions: [
+      "Contributed to migrating the prototype off Supabase to a structured PERN architecture and shaping the core ingestion and review design.",
+      "Independently built the document upload workflow and end-to-end AI analysis pipeline pairing deterministic checks with Gemini Vision.",
+      "Implemented forensic PDF previews (pdfjs-dist), case history, audit trails, and human review workflows.",
     ],
     visualNote: "Illustrative interface — synthetic sample data.",
     caseStudy: {
@@ -229,16 +229,12 @@ const projects: ProjectItem[] = [
       "Redis",
       "WhatsApp API",
     ],
-    keyContributions: [
-      "Architected and shipped the corporate web revamp alongside a 70% reduction in initial application load time.",
-      "Built the Customer Success Dashboard end-to-end and engineered verification, reporting, billing, and invoicing workflows across portals.",
-      "Engineered an in-house WhatsApp notification service and candidate reminder pipeline without relying on third-party BSPs.",
-      "Hardened multi-portal security through input sanitization, secure HTTP headers, upload validation, session controls, rate limiting, and query tuning.",
+    contributions: [
+      "Led the end-to-end revamp of the public website and cut initial application loading time through asset, bundle, lazy-loading, and self-hosting optimizations.",
+      "Built an in-house WhatsApp notification service and automated candidate reminder workflows without third-party API solution partners.",
+      "Developed multi-portal verification, billing, and invoicing workflows while hardening security (sanitization, secure headers, upload validation, sessions, and rate limiting).",
     ],
-    outcomes: [
-      "70% faster initial application loading across core web surfaces.",
-      "Multi-portal visibility unifying client summaries, operations queues, billing, and automated candidate outreach.",
-    ],
+    verifiedOutcome: "70% reduction in initial application loading time.",
     visualNote:
       "Illustrative interface — summarises shipped work, not a production screenshot.",
     caseStudy: {
@@ -343,15 +339,10 @@ const projects: ProjectItem[] = [
       "PostgreSQL",
       "Docker",
     ],
-    keyContributions: [
-      "Contributed to a team-built alternative credit-scoring platform; the original repository is owned by Archisman-NC.",
-      "Worked on combining rule-based evaluation with Random Forest predictions for credit-risk assessment.",
-      "Worked with SHAP-based explanations to make model predictions more interpretable.",
-      "Contributed to the multi-service architecture and its documentation.",
-    ],
-    outcomes: [
-      "An end-to-end scoring flow where each prediction comes with feature-level SHAP explanations.",
-      "Clear service boundaries between the Next.js interface, Node.js API and FastAPI inference service.",
+    contributions: [
+      "Combined deterministic policy rules with Random Forest predictions for alternative credit-risk scoring.",
+      "Applied SHAP explanations to surface feature-level interpretability alongside every assessment.",
+      "Contributed to the Dockerized multi-service architecture (Next.js, Node.js, FastAPI) and system documentation.",
     ],
     links: [
       { label: "Live demo", href: "https://alt-cred-1adk.vercel.app/" },
@@ -461,45 +452,29 @@ const experience: ExperienceItem[] = [
       },
     ],
     summary:
-      "Joined VerifyShield's Technology Team as a Full Stack Developer Intern (June–November 2026) and continued part-time from 1 December 2026 — spanning product architecture, UI/UX, full-stack engineering, performance optimization, and external vendor integrations.",
+      "Shipped production features across VerifyShield's enterprise verification platform during my internship, continuing part-time from 1 December 2026.",
     highlights: [
+      {
+        area: "Dashboards & Verification Flows",
+        detail:
+          "Owned user flows and frontend execution for the Operations Dashboard, built the Customer Success Dashboard end-to-end for consolidated client summaries, and delivered 3+ verification workflows.",
+      },
       {
         area: "TruDoc Product Architecture",
         detail:
-          "Architected the TruDoc document-forensics product approach — evaluating technical architecture and implementation trade-offs around planning targets of 70% lower projected costs and 50% shorter development time — and helped migrate it from prototype to a structured PERN stack.",
+          "Shaped the TruDoc document-forensics product approach and architecture trade-offs alongside its transition toward a PERN stack.",
       },
       {
-        area: "In-House WhatsApp Integration (Blue-Collar TAT)",
+        area: "External APIs & Vendor Coordination",
         detail:
-          "Built an in-house WhatsApp API integration without third-party WhatsApp API solution partners, targeting lower integration costs and reduced turnaround time (TAT) for blue-collar workforce verification workflows.",
-      },
-      {
-        area: "Frontend Performance Engineering",
-        detail:
-          "Reduced initial application loading time by 70% through SVG logo conversion, disabling production source maps, lazy loading, precompiling heavy UI libraries, and self-hosting external fonts and dependencies.",
-      },
-      {
-        area: "Operations & Customer Success Dashboards",
-        detail:
-          "Owned user-flow design and frontend implementation for the Operations Dashboard, independently built an end-to-end Customer Success Dashboard for consolidated client-level summaries and operational insights, and translated operational requirements into 3+ verification workflows.",
-      },
-      {
-        area: "Public Website Modernization",
-        detail:
-          "Led the end-to-end revamp of the public-facing corporate website, transforming a legacy interface into a modern AI SaaS experience with ownership spanning product presentation, UI/UX, architecture, and frontend implementation.",
-      },
-      {
-        area: "Third-Party APIs, Vendor Coordination & Security",
-        detail:
-          "Integrated third-party APIs and coordinated technical requirements and implementation with external technology vendors, while shipping billing workflows and strengthening platform security across portals.",
+          "Integrated third-party APIs, coordinated implementation directly with external technology vendors, and shipped billing and reporting improvements across portals.",
       },
     ],
-    pillars: [
-      "End-to-End Ownership",
-      "Cross-Functional Collaboration",
-      "Product & UX Execution",
-      "Performance & Security",
-    ],
+    projectRef: {
+      note: "Additional product work, performance benchmarks, and system architecture are detailed in the project showcase.",
+      label: "View VerifyShield case study",
+      href: "/work/verifyshield",
+    },
   },
 ];
 
@@ -508,7 +483,7 @@ const experience: ExperienceItem[] = [
 /* ------------------------------------------------------------------ */
 
 const skills: SkillGroup[] = [
-  { index: "01", category: "Languages", items: ["TypeScript", "JavaScript", "Python", "SQL"] },
+  { index: "01", category: "Languages", items: ["TypeScript", "JavaScript", "Python", "SQL", "C++"] },
   {
     index: "02",
     category: "Frontend",
@@ -517,7 +492,7 @@ const skills: SkillGroup[] = [
   {
     index: "03",
     category: "Backend",
-    items: ["Node.js", "Express.js", "FastAPI", "REST APIs", "Session & Rate-Limit Security"],
+    items: ["Node.js", "Express.js", "FastAPI", "REST APIs"],
   },
   {
     index: "04",
@@ -527,12 +502,12 @@ const skills: SkillGroup[] = [
   {
     index: "05",
     category: "AI / ML",
-    items: ["Google Gemini API", "Generative AI", "scikit-learn", "SHAP", "Explainable AI"],
+    items: ["Google Gemini API", "Generative AI", "scikit-learn", "SHAP"],
   },
   {
     index: "06",
     category: "Tools & Infrastructure",
-    items: ["Docker", "Git", "GitHub", "Multi-Service Architecture"],
+    items: ["Docker", "Git", "GitHub"],
   },
 ];
 
@@ -602,8 +577,7 @@ export const portfolioData = {
   about: {
     paragraphs: [
       "I'm a Computer Science undergraduate focused on building products that solve real problems.",
-      "My experience spans frontend engineering, backend systems, enterprise SaaS and AI-driven applications. I enjoy understanding the problem behind a feature just as much as implementing the solution.",
-      "I care about clean interfaces, reliable systems and the details that make software genuinely useful.",
+      "My work spans frontend engineering, backend systems, enterprise SaaS, and applied AI. I care about clean interfaces, reliable systems, and understanding the problem behind a feature just as much as shipping the code.",
     ],
     education: {
       degree: "B.Tech Computer Science (AI/ML)",
@@ -620,7 +594,7 @@ export const portfolioData = {
     title: "Letter of Recommendation",
     issuer: "VerifyShield",
     description:
-      "Recommends my work on VerifyShield's corporate website and its SaaS background verification platform, spanning frontend and backend development, third-party API integrations, and coordination with external technology vendors.",
+      "Recognizes my full-stack work across VerifyShield's corporate website, background verification platform, and external API integrations.",
     signatory: "Tanishq Pradhan, Lead – Customer Success",
     date: "08 December 2026",
     pdfHref: "/documents/verifyshield-lor.pdf",
